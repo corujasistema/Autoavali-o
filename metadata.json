@@ -1,0 +1,6 @@
+{
+  "name": "Autoavaliação FAETERJ-Rio",
+  "description": "Portal institucional mobile-first da CPA FAETERJ-Rio para acesso aos formulários de satisfação, integração com Google Workspace e análise de documentos.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
