@@ -246,10 +246,10 @@ export interface LiveFormCandidate {
 }
 
 export const FORM_PARTICIPATION_BASELINE: Record<string, number> = {
-  'form-discente': 342,
-  'form-infraestrutura': 64,
-  'form-docente': 48,
-  'form-tecnico': 27,
+  'form-discente': 0,
+  'form-infraestrutura': 0,
+  'form-docente': 0,
+  'form-tecnico': 0,
 };
 
 function normalizeFormUri(uri: string | undefined): string {

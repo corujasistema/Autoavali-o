@@ -29,14 +29,19 @@ import {
 import { normalizeSearchText } from '../utils/portalLogic';
 import { exportFormReportToDocx } from '../utils/exportDocxReport';
 
-const LEGACY_URLS_STORAGE_KEY = 'faeterj_cpa_admin_csv_urls_v1';
-const CUSTOM_URLS_STORAGE_KEY = 'faeterj_cpa_admin_csv_urls_v2';
+const LEGACY_URL_KEYS = [
+  'faeterj_cpa_admin_csv_urls_v1',
+  'faeterj_cpa_admin_csv_urls_v2',
+];
+const CUSTOM_URLS_STORAGE_KEY = 'faeterj_cpa_admin_csv_urls_v3';
 
 function readStoredUrls(): Partial<Record<AdminFormKey, string>> {
   try {
-    // Limpa URLs antigas salvas na chave anterior na primeira carga
-    if (window.localStorage.getItem(LEGACY_URLS_STORAGE_KEY) !== null) {
-      window.localStorage.removeItem(LEGACY_URLS_STORAGE_KEY);
+    // Limpa URLs antigas salvas em versões anteriores na primeira carga
+    for (const key of LEGACY_URL_KEYS) {
+      if (window.localStorage.getItem(key) !== null) {
+        window.localStorage.removeItem(key);
+      }
     }
     const raw = window.localStorage.getItem(CUSTOM_URLS_STORAGE_KEY);
     if (!raw) return {};

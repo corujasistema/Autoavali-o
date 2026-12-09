@@ -423,8 +423,8 @@ export const FormRankingSection: React.FC<FormRankingSectionProps> = ({
           {liveMatchedCount === 4
             ? 'Todas as contagens acima refletem as respostas reais lidas diretamente da sua conta do Google Forms.'
             : liveMatchedCount > 0
-              ? `${liveMatchedCount} formulário(s) com contagem real do Google Forms; os demais exibem a base de referência do último ciclo consolidado da CPA.`
-              : 'Base de referência do último ciclo consolidado da CPA somada aos acessos registrados neste navegador. Conecte sua conta Google acima para consultar respostas reais.'}
+              ? `${liveMatchedCount} formulário(s) com contagem real do Google Forms; os demais iniciam zerados para o ciclo 2026.`
+              : 'Contagem zerada para o ciclo 2026. Os números são atualizados pelos acessos registrados neste navegador ou ao conectar sua conta Google acima para consultar respostas reais.'}
         </p>
       </div>
     </section>

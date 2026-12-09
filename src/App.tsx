@@ -30,7 +30,8 @@ import { FormRankingSection } from './components/FormRankingSection';
 import { AdminPasswordModal } from './components/AdminPasswordModal';
 import { AdminPanel } from './components/AdminPanel';
 
-const CLICKS_STORAGE_KEY = 'faeterj_cpa_form_clicks_v1';
+const LEGACY_CLICKS_STORAGE_KEY = 'faeterj_cpa_form_clicks_v1';
+const CLICKS_STORAGE_KEY = 'faeterj_cpa_form_clicks_v2';
 const ADMIN_SESSION_KEY = 'faeterj_cpa_admin_auth_v1';
 
 function readAdminSession(): boolean {
@@ -43,6 +44,9 @@ function readAdminSession(): boolean {
 
 function readStoredClicks(): Record<string, number> {
   try {
+    if (window.localStorage.getItem(LEGACY_CLICKS_STORAGE_KEY) !== null) {
+      window.localStorage.removeItem(LEGACY_CLICKS_STORAGE_KEY);
+    }
     const raw = window.localStorage.getItem(CLICKS_STORAGE_KEY);
     if (!raw) return {};
     const parsed = JSON.parse(raw);

@@ -199,20 +199,25 @@ test('all 4 satisfaction forms expose official Google Forms responder URLs', () 
   }
 });
 
-test('buildFormRanking sorts forms descending and updates dynamically with local clicks', () => {
+test('buildFormRanking starts zeroed and sorts forms descending with local clicks', () => {
   const initial = buildFormRanking(PORTAL_FOLDERS);
   assert.equal(initial.entries.length, 4);
   assert.equal(initial.entries[0].rank, 1);
-  assert.equal(initial.entries[0].form.id, 'form-discente');
-  assert.equal(initial.entries[0].barPercent, 100);
-  assert.equal(initial.grandTotal, 342 + 64 + 48 + 27);
+  assert.equal(initial.entries[0].totalResponses, 0);
+  assert.equal(initial.entries[0].barPercent, 0);
+  assert.equal(initial.grandTotal, 0);
 
-  // Adding local clicks to Docentes overtakes Discentes Egressos (48 + 30 = 78 > 64)
-  const updated = buildFormRanking(PORTAL_FOLDERS, { 'form-docente': 30 });
-  assert.equal(updated.entries[1].form.id, 'form-docente');
-  assert.equal(updated.entries[1].totalResponses, 78);
-  assert.equal(updated.entries[1].localClicks, 30);
-  assert.equal(updated.grandTotal, initial.grandTotal + 30);
+  // Adding local clicks to Docentes puts it in 1st place
+  const updated = buildFormRanking(PORTAL_FOLDERS, {
+    'form-docente': 30,
+    'form-discente': 12,
+  });
+  assert.equal(updated.entries[0].form.id, 'form-docente');
+  assert.equal(updated.entries[0].totalResponses, 30);
+  assert.equal(updated.entries[0].localClicks, 30);
+  assert.equal(updated.entries[0].barPercent, 100);
+  assert.equal(updated.entries[1].form.id, 'form-discente');
+  assert.equal(updated.grandTotal, 42);
 });
 
 test('matchLiveFormsToPortal maps real Google Forms by responderUri, folder ID, and keywords', () => {
